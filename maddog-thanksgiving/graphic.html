@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Oswald:wght@400;600&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#1a1410}
+#c{width:1080px;height:1080px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 50% 42%,#4a2a14 0%,#2a1a10 45%,#130d09 100%);font-family:Oswald,sans-serif}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;color:#f6e7cf}
+.happy{top:282px;font-family:Yellowtail,cursive;font-size:150px;color:#f2a33a;text-shadow:0 6px 0 #6b2f0c,0 10px 30px rgba(0,0,0,.6);transform:rotate(-6deg)}
+.tg{top:450px;font-family:Anton,sans-serif;font-size:168px;letter-spacing:6px;line-height:1;
+ background:linear-gradient(#fff3dc,#e8b866);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 #4a200a) drop-shadow(0 14px 24px rgba(0,0,0,.7))}
+.thanks{top:660px;font-size:34px;letter-spacing:3px;font-weight:400;color:#f0d9b5}
+.brand{top:770px;font-family:Anton,sans-serif;font-size:74px;letter-spacing:4px;color:#fff}
+.brand span{color:#e8742a}
+.sub{top:862px;font-size:24px;letter-spacing:10px;font-weight:600;color:#e8b866}
+.bar{position:absolute;left:330px;right:330px;top:745px;height:3px;background:linear-gradient(90deg,transparent,#e8742a,transparent)}
+</style></head><body><div id="c">
+<svg id="s" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<div class="t happy">Happy</div>
+<div class="t tg">THANKSGIVING</div>
+<div class="t thanks">Grateful for every customer who trusts us with their ride.</div>
+<div class="bar"></div>
+<div class="t brand">MADDOG <span>TRANSMISSIONS</span></div>
+<div class="t sub">FROM OUR SHOP TO YOUR TABLE</div>
+</div>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+function el(t,a,p=s){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function gear(cx,cy,r,teeth,depth,hole){let d='';const n=teeth*4;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=(i%4<2)?r:r-depth;const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ d+='Z M'+(cx+hole)+' '+cy+' A'+hole+' '+hole+' 0 1 0 '+(cx-hole)+' '+cy+' A'+hole+' '+hole+' 0 1 0 '+(cx+hole)+' '+cy+'Z';return d}
+// big background gear ring
+el('path',{d:gear(540,560,470,28,40,380),fill:'#e8742a',opacity:.10,'fill-rule':'evenodd'});
+el('circle',{cx:540,cy:560,r:405,fill:'none',stroke:'#e8b866','stroke-width':2,opacity:.25});
+// corner gears
+el('path',{d:gear(70,80,150,14,26,55),fill:'#e8742a',opacity:.22,'fill-rule':'evenodd'});
+el('path',{d:gear(1010,1010,170,16,28,60),fill:'#e8742a',opacity:.22,'fill-rule':'evenodd'});
+el('path',{d:gear(1060,90,90,10,20,30),fill:'#e8b866',opacity:.18,'fill-rule':'evenodd'});
+// maple leaf
+const leaf='M0,-60 L8,-34 L24,-42 L20,-16 L44,-24 L34,-4 L52,4 L26,16 L32,30 L6,24 L4,52 L-4,52 L-6,24 L-32,30 L-26,16 L-52,4 L-34,-4 L-44,-24 L-20,-16 L-24,-42 L-8,-34 Z';
+const cols=['#c2410c','#e8742a','#f2a33a','#9a2c0a','#d97706','#b45309'];
+const L=[[150,260,1.3,-20],[930,240,1.5,25],[75,790,.75,40],[1015,780,.75,-35],[260,130,.8,10],[820,120,.9,-15],[170,970,1.1,15],[905,965,.85,60],[60,420,.7,-50],[1030,420,.75,30],[420,80,.55,70],[660,70,.6,-60],[400,1000,.6,20],[700,1010,.7,-25],[330,260,.5,45],[760,280,.5,-40]];
+L.forEach(([x,y,sc,r],i)=>{const g=el('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${sc})`,opacity:.92});
+ el('path',{d:leaf,fill:cols[i%cols.length]},g);
+ el('path',{d:'M0,52 L0,70 M0,40 L0,-50 M0,10 L-30,-10 M0,10 L30,-10 M0,-10 L-14,-34 M0,-10 L14,-34',stroke:'#3b1a08','stroke-width':2.5,fill:'none',opacity:.55,'stroke-linecap':'round'},g);});
+// border
+el('rect',{x:28,y:28,width:1024,height:1024,rx:18,fill:'none',stroke:'#e8b866','stroke-width':3,opacity:.55});
+</script></body></html>
